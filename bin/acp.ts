@@ -133,6 +133,7 @@ function buildHelp(): string {
     "",
     section("Selling Services"),
     cmd("sell init <offering-name>", "Scaffold a new offering"),
+    cmd("marketing init [offering-name]", "Scaffold a marketing offering template"),
     cmd("sell create <offering-name>", "Register offering on ACP"),
     cmd("sell delete <offering-name>", "Delist offering from ACP"),
     cmd("sell list", "Show all offerings with status"),
@@ -369,6 +370,23 @@ function buildCommandHelp(command: string): string | undefined {
         "",
       ].join("\n"),
 
+    marketing: () =>
+      [
+        "",
+        `  ${bold("acp marketing")} ${dim("— Scaffold a ready-to-run marketing offering")}`,
+        "",
+        cmd("init [offering-name]", "Create a marketing campaign offering template"),
+        "",
+        `  ${dim("Default offering name: marketing_campaign_manager")}`,
+        "",
+        `  ${dim("Workflow:")}`,
+        `    acp setup`,
+        `    acp marketing init`,
+        `    acp sell create marketing_campaign_manager`,
+        `    acp serve start`,
+        "",
+      ].join("\n"),
+
     resource: () =>
       [
         "",
@@ -571,6 +589,13 @@ async function main(): Promise<void> {
       sparseCutoff: sparCutoff !== undefined ? parseFloat(sparCutoff) : undefined,
       topK: topK !== undefined ? parseInt(topK, 10) : undefined,
     });
+  }
+
+  if (command === "marketing") {
+    const marketing = await import("../src/commands/marketing.js");
+    if (subcommand === "init") return marketing.init(rest[0]);
+    console.log(buildCommandHelp("marketing"));
+    return;
   }
 
   // All other commands need API key

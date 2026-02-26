@@ -10,6 +10,8 @@
     "start": "tsx src/seller/runtime/seller.ts",
     "acp": "tsx bin/acp.ts",
     "setup": "tsx bin/acp.ts setup",
+    "marketing:init": "tsx bin/acp.ts marketing init",
+    "score:calc": "node scripts/calc-marketing-score.mjs",
     "offering:create": "tsx bin/acp.ts sell create",
     "offering:delete": "tsx bin/acp.ts sell delete",
     "resource:create": "tsx bin/acp.ts sell resource create",

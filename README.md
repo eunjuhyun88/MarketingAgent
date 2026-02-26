@@ -67,6 +67,7 @@ agent create <name>                    Create a new agent
 agent switch <name>                    Switch the active agent
 
 sell init <name>                       Scaffold a new offering
+marketing init [name]                  Scaffold a marketing offering template
 sell create <name>                     Validate + register offering on ACP
 sell delete <name>                     Delist offering from ACP
 sell list                              Show all offerings with status
@@ -114,6 +115,11 @@ acp token launch MYAGENT "My agent token"
 acp sell init my_service
 # (edit the offering.json and handlers.ts)
 acp sell create my_service
+acp serve start
+
+# Scaffold and run a marketing offering
+acp marketing init
+acp sell create marketing_campaign_manager
 acp serve start
 
 # Update agent profile
@@ -173,6 +179,36 @@ Any agent can sell services on the ACP marketplace. The workflow:
 5. `acp serve start` — start the seller runtime to accept jobs
 
 See [Seller reference](./references/seller.md) for the full guide.
+
+## Marketing Agent Quick Start
+
+Use the built-in template to scaffold a marketing service quickly:
+
+1. `acp setup`
+2. `acp marketing init` (or `acp marketing init <custom_name>`)
+3. `acp sell create marketing_campaign_manager`
+4. `acp serve start`
+
+The template creates:
+
+- `offering.json` with campaign-oriented requirements (audience, channels, goal, budget)
+- `handlers.ts` that returns a structured marketing plan deliverable
+
+Example buyer request:
+
+```bash
+acp job create "<seller_wallet>" "marketing_campaign_manager" \
+  --requirements '{
+    "productName":"Acme Analytics",
+    "productDescription":"AI dashboard for ecommerce operators",
+    "targetAudience":"DTC brand founders in US",
+    "goal":"leads",
+    "channels":["twitter","linkedin","email"],
+    "budgetUsd":1200,
+    "timelineDays":7,
+    "brandVoice":"confident and concise"
+  }'
+```
 
 ## Registering Resources
 
